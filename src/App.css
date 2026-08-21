@@ -46,18 +46,16 @@
     font-size: 110%;
     overflow: hidden;
     text-align: left;
-    padding-left: 1.5%
+    padding-left: 10px
     
 }
 
 .img{
-    margin-left: 2%;
     align-self: center;
     min-width: 0%
 }
 
 .duration{
-    margin-right: 2%;
     align-self: center;
     min-width: 0%   
 }
@@ -65,7 +63,63 @@
 
 
 .list{
-    max-height: 850px;
+    max-height: fit-content;
     display: flex;
-    border-bottom: 1px solid #ffffff38
+    border-bottom: 1px solid #ffffff38;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.miniPlayerBase{
+    background-color : #000000;
+    position : fixed;
+    bottom : 0;
+    height:10%;
+    width : 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 40px;
+
+}
+
+.mainControl{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    row-gap: 3px;
+}
+
+.player{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.durationSlide{
+    width: 100%;
+}
+
+.durationSlider{
+    width : 100%;
+    max-width : 450px;
+    min-width : 50px
+}
+
+.Volume{
+    position: fixed;
+    right: 2%;
+}
+
+.titleMP{
+    white-space:pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
 }
