@@ -1,16 +1,28 @@
 import React, { useState } from 'react';
 import '../App.css';
-import MiniPlayer from './MiniPlayer';'./MiniPlayer.tsx'
+import MiniPlayer from './MiniPlayer.tsx'
+import type {screen} from '../App.tsx'
+import MainPlayer from './MainPlayer.tsx';
 
-export default function MusicList({ clickml } : {clickml: (indexi: number) => void}) {
+function MusicList({setScreenAt, setPlaying, playing,isClickedMl, setIsClickedMl} : { setScreenAt : React.Dispatch<React.SetStateAction<screen>>, setPlaying : React.Dispatch<React.SetStateAction<string | null>>, playing : string | null,isClickedMl: boolean,setIsClickedMl: React.Dispatch<React.SetStateAction<boolean>>}) {
+    setScreenAt("MusicList")
     const [music, setMusic] = useState([
         {title: "Someone", duration: 90},
         {title : "Parity", duration: 120},
         {title : "Vome", duration: 190},
-        {title : "Ae", duration: 160}
+        {title : "Aefxxcvcxvxvcxcccccccccccccccccccccvdfvccccccccccccccccccccccccxvcdxcvdxcv", duration: 160}
     ])
 
+    let test = (index0 : number) => console.log("yay" + index0);
+
     
+
+    const clickml = function (indexi : number){
+        test(indexi)
+        setIsClickedMl(true) 
+        setPlaying(music[indexi].title)
+    }
+
 
     function hdown(e : React.MouseEvent<HTMLDivElement>){
         e.currentTarget.style.backgroundColor = '#252530fa'
@@ -30,8 +42,13 @@ export default function MusicList({ clickml } : {clickml: (indexi: number) => vo
     ))
 
     return(
+        <>
         <div>
             {list}
         </div>
+        {(isClickedMl)?<MiniPlayer setScreenAt = {setScreenAt} playing={playing}/>: ''}
+        </>
     )
 }
+
+export default MusicList

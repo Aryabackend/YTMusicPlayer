@@ -7,27 +7,16 @@ import SearchBar from './components/SearchBar.tsx'
 import MusicList from './components/MusicList.tsx'
 import MainPlayer from './components/MainPlayer.tsx'
 import MiniPlayer from './components/MiniPlayer.tsx'
-
-
-
-
-
-
+import isClickedMl from './components/MusicList.tsx'
 
 export type screen = 'MusicList' | 'MainPlayer' | 'MiniPlayer';
 
 function App() {
 
-  let test = (index0 : number) => console.log("yay" + index0);
-
+  const [screenAt, setScreenAt] = useState<screen>('MusicList');
+  const [playing, setPlaying] = useState<string | null>(null)
   const [isClickedMl, setIsClickedMl] = useState(false);
 
-  const clickml = function (indexi : number){
-  test(indexi)
-  setIsClickedMl(true)
-  }
-
-  const [screenAt, setScreenAt] = useState<screen>('MusicList');
   if(screenAt == 'MusicList'){
     return(
       <>
@@ -35,16 +24,13 @@ function App() {
         <SearchBar />
       </section>
       <section id = "center">
-        <MusicList clickml = {clickml} />
-      </section>
-      <section id = "bottom">
-        {(isClickedMl) ? <MiniPlayer />: ''}
+        <MusicList setScreenAt = {setScreenAt} setPlaying = {setPlaying} playing = {playing} isClickedMl = {isClickedMl} setIsClickedMl = {setIsClickedMl}/>
       </section>
       </>
     )
   }else if (screenAt == 'MainPlayer'){
     return(
-      <MainPlayer setScreenAt = {setScreenAt}/>
+      <MainPlayer setScreenAt = {setScreenAt} playing={playing}/>
     )
   }
 }

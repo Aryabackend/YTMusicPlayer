@@ -4,7 +4,7 @@ import react from '../assets/react.svg'
 function SearchBar(){
     
     return(
-        <div className='base1'>
+        <div className='base1' >
             <div className='base2'>
                 <div className='searchBar'>
                     <input className = 'search' type='text' placeholder='Search' />
